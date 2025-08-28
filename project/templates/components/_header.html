@@ -1,19 +1,59 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{% url 'index' %}">E'lonlar</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarNav" aria-controls="navbarNav"
-                aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+<!-- MDBootstrap Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold" href="#">
+      <i class="fas fa-bullhorn text-primary me-2"></i> E'lonlar
+    </a>
+
+    <!-- Toggler (mobile) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-mdb-toggle="collapse"
+      data-mdb-target="#navbarContent"
+      aria-controls="navbarContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <!-- Left links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Bosh sahifa</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Kategoriyalar</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Yangi e'lonlar</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Aloqa</a>
+        </li>
+      </ul>
+
+      <!-- Search -->
+      <form class="d-flex input-group w-auto me-3">
+        <input
+          type="search"
+          class="form-control"
+          placeholder="E'lon qidirish..."
+          aria-label="Search"
+        />
+        <button class="btn btn-primary" type="submit">
+          <i class="fas fa-search"></i>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-                {% for s in sorts %}
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'vacancy_by_sort' s.id %}">{{ s.title }}</a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
+      </form>
+
+      <!-- Post Ad Button -->
+        {% if request.user.is_staff %}
+        <li><a href="{% url 'add_vacancy' %}">Elon qo'shish</a></li>
+        {% endif %}
     </div>
+  </div>
 </nav>
