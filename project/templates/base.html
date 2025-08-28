@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    {% include "components/_styles.html" %}
+</head>
+<body>
+    <!-- Header -->
+    {% include "components/_header.html" %}
+
+    <main class="container py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include "components/_footer.html" %}
+
+    {% include "components/_scripts.html" %}
+</body>
+</html>

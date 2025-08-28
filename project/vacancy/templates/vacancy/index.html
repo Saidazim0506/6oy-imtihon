@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}E'lonlar ro‘yxati{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">E'lonlar</h1>
+
+<div class="row">
+    {% for vacancy in vacancies %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                {% if vacancy.image %}
+                    <img src="{{ vacancy.image.url }}" class="card-img-top" alt="{{ vacancy.name }}">
+                {% else %}
+                    {% load static %}
+                    <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="Rasm yo'q">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ vacancy.name }}</h5>
+                    <p class="card-text">
+                        {{ vacancy.description|truncatewords:15 }}
+                    </p>
+                    <p class="text-muted small">
+                        💰 {{ vacancy.salary }}<br>
+                        👥 Yosh: {{ vacancy.age_range }}
+                    </p>
+                    <a href="{% url 'vacancy_detail' vacancy.id %}" class="btn btn-primary">
+                        Batafsil
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Hozircha e'lonlar mavjud emas.</p>
+    {% endfor %}
+</div>
+{% endblock %}
